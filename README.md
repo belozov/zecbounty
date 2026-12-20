@@ -8,14 +8,14 @@ ZecBounty helps an open-source community decide which feature to fund, inspect a
 
 ## 1. Team
 
-**Team ZecBounty** · repository [belozov/zecbounty](https://github.com/belozov/zecbounty). Responsibilities follow the team plan's four roles. Each member replaces the placeholder with their registered name before the entry is judged. The four names inside the simulation (Amina, Daniyar, Mira, Arman) are fictional demo accounts, not team members.
+**Team ZecBounty** · repository [belozov/zecbounty](https://github.com/belozov/zecbounty). Responsibilities follow the team plan's four roles. The four names inside the simulation (Amina, Daniyar, Mira, Arman) are fictional demo accounts, not team members.
 
 | Role | Member | Responsibility in ZecBounty |
 | --- | --- | --- |
-| A · Zcash | *name to add* | zecd testnet setup, watch-only treasury and service wallets, faucet receipt, ZIP 321 invoices, treasurer signing outside the app. |
-| B · Data and governance | *name to add* | PostgreSQL schema and migrations, voting rounds, idempotent payment and payout reconciliation, concurrency tests. |
-| C · Integrations | *name to add* | GitHub PR snapshots and version checks, Overpay inference orders, evidence validation of AI findings. |
-| D · Build and submission | [@belozov](https://github.com/belozov) | Repository, interface walkthrough, Windows and Linux setup, demo video and submission. |
+| A · Zcash | Issabek Suleimenov | zecd testnet setup, watch-only treasury and service wallets, faucet receipt, ZIP 321 invoices, treasurer signing outside the app. |
+| B · Data and governance | Kalzhigit Sultan | PostgreSQL schema and migrations, voting rounds, idempotent payment and payout reconciliation, concurrency tests. |
+| C · Integrations | Yerulan Arman | GitHub PR snapshots and version checks, Overpay inference orders, evidence validation of AI findings. |
+| D · Build and submission | Zhumirov Bekzat ([@belozov](https://github.com/belozov)) | Repository, interface walkthrough, Windows and Linux setup, demo video and submission. |
 
 ## 2. Project description
 
