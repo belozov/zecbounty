@@ -4,6 +4,10 @@
 
 ZecBounty helps an open-source community decide which feature to fund, inspect a particular GitHub commit and authorize the agreed reward. Any participant can sponsor a shared AI review. The buyer pays the service separately so the developer keeps the full reward.
 
+**[Live demo](https://zecbounty-demo.onrender.com/)** · **[Download release v0.1.0](https://github.com/belozov/zecbounty/releases/tag/v0.1.0)**
+
+The hosted demo runs the full workflow with sample data. Payments and new AI reviews are simulated. The first load may take a minute if the service has been idle.
+
 **Run locally** — `make setup`, `make seed`, `make dev`. Open [the board](http://localhost:3010). No wallet, API token or paid subscription is needed for the default simulation.
 
 ## 1. Team
