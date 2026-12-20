@@ -12,7 +12,7 @@ ZecBounty helps an open-source community decide which feature to fund, inspect a
 
 | Role | Member | Responsibility in ZecBounty |
 | --- | --- | --- |
-| A · Zcash | Issabek Suleimenov | zecd testnet setup, watch-only treasury and service wallets, faucet receipt, ZIP 321 invoices, treasurer signing outside the app. |
+| A · Zcash | Issabek Suleimenov ([@exizzxc](https://github.com/exizzxc)) | zecd testnet setup, watch-only treasury and service wallets, faucet receipt, ZIP 321 invoices, treasurer signing outside the app. |
 | B · Data and governance | Kalzhigit Sultan | PostgreSQL schema and migrations, voting rounds, idempotent payment and payout reconciliation, concurrency tests. |
 | C · Integrations | Yerulan Arman | GitHub PR snapshots and version checks, Overpay inference orders, evidence validation of AI findings. |
 | D · Build and submission | Zhumirov Bekzat ([@belozov](https://github.com/belozov)) | Repository, interface walkthrough, Windows and Linux setup, demo video and submission. |

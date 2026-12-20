@@ -395,8 +395,20 @@ def test_disabled(monkeypatch):
     assert b"/sim/" not in result
 
 
-def test_wallet_adapter_and_uri(monkeypatch):
+@pytest.mark.parametrize(
+    "purpose, wallet_name, amount, seen, confirmed, remaining",
+    [
+        ("funding", "TREASURY", "0.03", "0.01", "0.005", "0.02"),
+        ("review", "SERVICE", "0.001", "0.00099999", "0.0005", "0.00000001"),
+        ("review", "SERVICE", "0.001", "0.002", "0.001", "0"),
+    ],
+)
+def test_wallet_adapter_and_uri(
+    monkeypatch, purpose, wallet_name, amount, seen, confirmed, remaining
+):
     from backend import views
+
+    address = "utest1" + purpose
 
     def rpc(wallet, method, *args):
         if method == "getblockchaininfo":
@@ -404,16 +416,19 @@ def test_wallet_adapter_and_uri(monkeypatch):
         if method == "getwalletinfo":
             return dict(private_keys_enabled=False)
         if method == "listreceivedbyaddress":
-            return [
-                dict(address="utest1demo", amount="0.001" if args[0] > 0 else "0.002")
-            ]
+            if len(args) == 3:  # Account separation check before invoice creation.
+                return [dict(address="utest1existing")]
+            assert wallet == wallet_name
+            assert args[1:] == (True, True, address)
+            assert args[0] in (0, zcash.CONF)
+            return [dict(address=address, amount=confirmed if args[0] else seen)]
         if method == "getaddressinfo":
             return {"ismine": False}
         if method == "validateaddress":
             return {"isvalid": True, "receiver_types": ["orchard"]}
         if method == "getnewaddress":
-            assert wallet == "SERVICE" and args == ("", "orchard")
-            return "utest1demo"
+            assert wallet == wallet_name and args == ("", "orchard")
+            return address
         raise AssertionError(method)
 
     monkeypatch.setattr(zcash, "rpc", rpc)
@@ -421,18 +436,42 @@ def test_wallet_adapter_and_uri(monkeypatch):
     monkeypatch.setattr(views, "SIM", False)
     i = Invoice(
         id=uid(),
-        purpose="review",
-        amount=100000,
-        address=zcash.address("review"),
+        purpose=purpose,
+        amount=zat(amount),
+        address=zcash.address(purpose),
         seen=0,
     )
-    assert zcash.receipts(i) == (200000, 100000)
-    assert views.invoice(i)["uri"] == "zcash:utest1demo?amount=0.001"
-    monkeypatch.setattr(
-        zcash, "rpc", lambda *args: {"chain": "main", "private_keys_enabled": False}
-    )
-    with pytest.raises(Offline):
+    assert views.invoice(i)["uri"] == f"zcash:{address}?amount={amount}"
+    i.seen, i.confirmed = zcash.receipts(i)
+    assert (i.seen, i.confirmed) == (zat(seen), zat(confirmed))
+    # Pending funds already count towards the amount shown in the next QR.
+    assert views.invoice(i)["uri"] == f"zcash:{address}?amount={remaining}"
+
+
+def test_wallet_rejects_mainnet(monkeypatch):
+    def rpc(wallet, method):
+        if method == "getblockchaininfo":
+            return dict(chain="main", blocks=45, headers=45, initialblockdownload=False)
+        assert method == "getwalletinfo"
+        return dict(private_keys_enabled=False)
+
+    monkeypatch.setattr(zcash, "rpc", rpc)
+    with pytest.raises(Offline, match="watch-only testnet wallet"):
         zcash.check("TREASURY")
+
+
+@pytest.mark.parametrize("addresses", [[], ["utest1other"], ["utest1demo"] * 2])
+def test_receipts_reject_missing_wrong_or_duplicate_addresses(monkeypatch, addresses):
+    invoice = SimpleNamespace(purpose="funding", address="utest1demo")
+
+    def rpc(wallet, method, *args):
+        assert wallet == "TREASURY" and method == "listreceivedbyaddress"
+        return [dict(address=address, amount="0.03") for address in addresses]
+
+    monkeypatch.setattr(zcash, "check", lambda wallet: 45)
+    monkeypatch.setattr(zcash, "rpc", rpc)
+    with pytest.raises(Offline, match="Invoice address mismatch"):
+        zcash.receipts(invoice)
 
 
 def test_overpay_contract(monkeypatch):
