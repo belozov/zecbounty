@@ -8,7 +8,7 @@ ZecBounty helps an open-source community decide which feature to fund, inspect a
 
 ## 1. Team
 
-**Team ZecBounty.** Responsibilities follow the team plan's four roles. Each member replaces the placeholder with their registered name before the entry is judged. The four names inside the simulation (Amina, Daniyar, Mira, Arman) are fictional demo accounts, not team members.
+**Team ZecBounty** · repository [belozov/zecbounty](https://github.com/belozov/zecbounty). Responsibilities follow the team plan's four roles. Each member replaces the placeholder with their registered name before the entry is judged. The four names inside the simulation (Amina, Daniyar, Mira, Arman) are fictional demo accounts, not team members.
 
 | Role | Member | Responsibility in ZecBounty |
 | --- | --- | --- |
