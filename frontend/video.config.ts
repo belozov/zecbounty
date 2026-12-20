@@ -2,6 +2,7 @@ import { defineConfig } from "@playwright/test";
 // Screen recording of the simulated walkthrough. Not part of `make e2e`.
 export default defineConfig({
   testDir: "./video",
+  testMatch: "demo.spec.ts",
   workers: 1,
   timeout: 600000,
   expect: { timeout: 40000 },

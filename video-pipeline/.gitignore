@@ -1,0 +1,7 @@
+.elevenlabs.key
+out/
+final_demo.mp4
+remotion/node_modules/
+remotion/public/recording.webm
+remotion/public/events.json
+remotion/public/audio/

@@ -54,6 +54,8 @@ make seed
 
 Setup creates a virtual environment, installs locked dependencies, generates a mode-0600 local `.env` when missing, initializes a private PostgreSQL cluster in `.pgdata` and runs Alembic. The cluster listens on a private Unix socket. Keep the project path short and free of shell metacharacters. To use a dedicated existing PostgreSQL database, set `DATABASE_URL` to a SQLAlchemy `postgresql+psycopg` URL with schema creation rights. Re-run `make migrate` after a mode change.
 
+**Narrated demo video** — `video-pipeline/run.ps1` voices the walkthrough with ElevenLabs, records it with Playwright at 1920×1080 and edits it in Remotion into `final_demo.mp4`. See `docs/video-pipeline.md`.
+
 **Windows without WSL, simulation only** — from PowerShell in the project folder run `py -3.13 scripts\win.py setup`, then `.venv\Scripts\python scripts\win.py seed` and `.venv\Scripts\python scripts\win.py dev`. The script downloads portable PostgreSQL 16 binaries into `.pgsql`, runs a password-protected cluster on 127.0.0.1:55547 and replaces `make` (`check`, `e2e`, `stop`, `stop-db`). Testnet needs Linux or WSL because zecd ships only for Linux; see `scripts/zec_linux.py`.
 
 **Docker alternative for simulation only** — run `python3 scripts/config.py` and `docker compose up --build`. The Compose stack uses its own isolated data volume. It does not load testnet or Overpay secrets. Choose one startup method at a time.

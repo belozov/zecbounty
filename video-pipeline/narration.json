@@ -1,0 +1,140 @@
+{
+  "title": "ZecBounty",
+  "tagline": "Fund it together. Approve the exact commit. Pay privately.",
+  "intro": "Zcash Build Weekend Kazakhstan 2026 · Track IV & Overpay",
+  "outro_voice": "ZecBounty. Fund it together, approve the exact commit, and pay privately with Zcash.",
+  "steps": [
+    {
+      "id": "s01",
+      "who": "",
+      "caption": "Communities decide what to build, fund it in shielded Zcash, and pay only for approved code.",
+      "voice": "This is ZecBounty. A community decides what to build, funds it in shielded Zcash, and pays only for the exact code it approved."
+    },
+    {
+      "id": "s02",
+      "who": "Amina · council",
+      "caption": "Proposes a bounty: show a KZT equivalent on a Zcash transfer form.",
+      "voice": "Amina, a council member, proposes a bounty: show a tenge equivalent on a Zcash transfer form."
+    },
+    {
+      "id": "s03",
+      "who": "Amina",
+      "caption": "Three testable criteria, a 0.03 TAZ reward, deadlines and a fixed council.",
+      "voice": "Three testable criteria, a reward of zero point zero three TAZ, clear deadlines, and a fixed three-person council."
+    },
+    {
+      "id": "s04",
+      "who": "Amina",
+      "caption": "Publishing freezes the terms. Two of three votes decide.",
+      "voice": "Publishing freezes the terms. Two of three votes decide."
+    },
+    {
+      "id": "s05",
+      "who": "Amina",
+      "caption": "Votes Fund. Turnout is visible — individual choices are not.",
+      "voice": "Amina votes Fund. Everyone sees turnout, but nobody sees who chose what."
+    },
+    {
+      "id": "s06",
+      "who": "Daniyar · council",
+      "caption": "The second Fund vote closes the round and opens funding.",
+      "voice": "Daniyar's vote closes the round instantly and opens funding."
+    },
+    {
+      "id": "s07",
+      "who": "Sponsor",
+      "caption": "Each invoice gets its own QR code, rendered locally (ZIP 321 in testnet).",
+      "voice": "A sponsor chips in zero point zero one TAZ. Every invoice gets its own QR code."
+    },
+    {
+      "id": "s08",
+      "who": "Sponsor",
+      "caption": "Only confirmed payments count. Money never buys votes.",
+      "voice": "Another zero point zero two. Only confirmed payments count, and money never buys votes."
+    },
+    {
+      "id": "s09",
+      "who": "Funded",
+      "caption": "0.03 / 0.03 TAZ confirmed. Open for applications.",
+      "voice": "Fully funded. The bounty is open for applications."
+    },
+    {
+      "id": "s10",
+      "who": "Arman · developer",
+      "caption": "Applies. He can't vote on or pay his own work.",
+      "voice": "Arman, a developer, applies. He can't vote on his own work, or pay himself."
+    },
+    {
+      "id": "s11",
+      "who": "Mira · treasurer",
+      "caption": "Assigns the only eligible applicant.",
+      "voice": "Mira, the treasurer, assigns him."
+    },
+    {
+      "id": "s12",
+      "who": "Arman",
+      "caption": "Submits a public PR and a shielded payout address. The commit is frozen.",
+      "voice": "Arman submits his pull request and a shielded payout address. The exact commit is now frozen."
+    },
+    {
+      "id": "s13",
+      "who": "Amina",
+      "caption": "Buys one shared AI review for 0.001 TAZ — paid separately from the reward.",
+      "voice": "Now Amina buys one shared AI review for zero point zero zero one TAZ. It's paid separately, so the reward stays intact."
+    },
+    {
+      "id": "s14",
+      "who": "Amina",
+      "caption": "Sees exactly which sanitized code will be sent to Overpay.",
+      "voice": "Before paying, she sees exactly which sanitized code will be sent to Overpay."
+    },
+    {
+      "id": "s15",
+      "who": "Amina",
+      "caption": "Payment confirmed → one Overpay order. Here: a simulated report.",
+      "voice": "Payment confirmed means exactly one Overpay order. In this simulation, the report is a sample."
+    },
+    {
+      "id": "s16",
+      "who": "AI report",
+      "caption": "Findings cite files and excerpts checked against the snapshot. C2 fails.",
+      "voice": "Each finding cites a file and an excerpt that we verify against the snapshot. Criterion two fails: the update time is missing."
+    },
+    {
+      "id": "s17",
+      "who": "Council",
+      "caption": "The AI never votes. Two council members request changes.",
+      "voice": "The AI never votes. Amina and Daniyar request changes."
+    },
+    {
+      "id": "s18",
+      "who": "Arman",
+      "caption": "A new commit makes old approvals and the old report outdated.",
+      "voice": "Arman pushes a fix. The new commit makes the old approvals and the old report outdated."
+    },
+    {
+      "id": "s19",
+      "who": "Council",
+      "caption": "Two Accept votes authorize this exact commit only.",
+      "voice": "The council checks the fix and accepts this exact commit."
+    },
+    {
+      "id": "s20",
+      "who": "Mira · treasurer",
+      "caption": "Signs the transfer in her own wallet. ZecBounty holds no keys.",
+      "voice": "Mira prepares the payout and signs it in her own wallet. ZecBounty never holds a key."
+    },
+    {
+      "id": "s21",
+      "who": "Paid",
+      "caption": "In testnet, the wallet must confirm the exact outgoing payment first.",
+      "voice": "On testnet, the wallet must confirm the exact outgoing payment before the task shows Paid."
+    },
+    {
+      "id": "s22",
+      "who": "Public record",
+      "caption": "Both rounds stay on record — no individual ballots or addresses.",
+      "voice": "And the public record keeps both rounds, without individual ballots or addresses."
+    }
+  ]
+}
