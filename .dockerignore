@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!backend
+!backend/**
+!alembic.ini
+!fixtures
+!fixtures/**
+**/__pycache__
+**/.env*
+**/*.cookie

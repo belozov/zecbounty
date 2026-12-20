@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><title>Transfer preview</title>
+<label>Send ZEC <input type="number" step="0.01" value="0.25" id="amount"></label>
+<p id="preview"></p>
+<label><input type="checkbox" id="offline"> Rate unavailable</label>
+<script>
+const rate = { value: 40000, source: "Demo FX", updated: "10:30 UTC" }
+function render(){
+  const input = document.querySelector('#amount').value
+  const total = Number(input) * rate.value
+  const label = rate.source + " · " + rate.updated
+  document.querySelector('#preview').textContent = document.querySelector('#offline').checked
+    ? 'Rate unavailable'
+    : total.toLocaleString("en-US") + " KZT · " + label
+}
+document.addEventListener('input',render)
+render()
+</script></html>
