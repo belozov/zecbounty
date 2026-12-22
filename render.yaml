@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: zecbounty-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: demo/render
+    dockerfilePath: ./Dockerfile.demo
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: zecbounty-demo-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+databases:
+  - name: zecbounty-demo-db
+    databaseName: zecbounty_demo
+    region: frankfurt
+    plan: free
+    ipAllowList: []
